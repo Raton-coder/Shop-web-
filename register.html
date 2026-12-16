@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicShop — Музыкальный магазин</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">MusicShop</a>
+            <nav class="nav">
+                <a href="index.html" class="nav__link active">Главная</a>
+                <a href="dashboard.html" class="nav__link">Мои заказы</a>
+                <a href="admin.html" class="nav__link">Админ-панель</a>
+                <a href="login.html" class="btn btn--outline">Вход</a>
+                <a href="register.html" class="btn btn--primary">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero container">
+            <div class="hero__content">
+                <h1>Инструменты для твоей музыки</h1>
+                <p>Гитары, клавишные, ударные и студийное оборудование с быстрой доставкой и самовывозом.</p>
+                <div class="hero__actions">
+                    <a href="register.html" class="btn btn--primary">Оформить заказ</a>
+                    <a href="#catalog" class="btn btn--outline">Смотреть витрину</a>
+                </div>
+            </div>
+
+            <!-- Слайдер из 4 одинаковых изображений (требование Модуля 2) -->
+            <div class="slider" id="mainSlider" aria-label="Популярные категории">
+                <div class="slider__track">
+                    <div class="slider__slide active">
+                        <img src="img/slide-1.jpg" alt="Электрогитары и акустические гитары">
+                        <div class="slider__caption">Электрогитары и акустика</div>
+                    </div>
+                    <div class="slider__slide">
+                        <img src="img/slide-2.jpg" alt="Синтезаторы и цифровые пианино">
+                        <div class="slider__caption">Синтезаторы и клавишные</div>
+                    </div>
+                    <div class="slider__slide">
+                        <img src="img/slide-3.jpg" alt="Акустические и электронные ударные установки">
+                        <div class="slider__caption">Ударные установки</div>
+                    </div>
+                    <div class="slider__slide">
+                        <img src="img/slide-4.jpg" alt="Студийные микрофоны и аудиоинтерфейсы">
+                        <div class="slider__caption">Студийное оборудование</div>
+                    </div>
+                </div>
+                <button type="button" class="slider__btn slider__btn--prev"
+                    aria-label="Предыдущий слайд">&#10094;</button>
+                <button type="button" class="slider__btn slider__btn--next"
+                    aria-label="Следующий слайд">&#10095;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MusicShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
