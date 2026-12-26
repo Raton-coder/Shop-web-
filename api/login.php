@@ -12,19 +12,19 @@ $user = $stmt->fetch();
 $isValid = $user && (password_verify($password, $user['password_hash']) || $password === $user['password_hash']);
 
 if (!$isValid) {
-http_response_code(401);
-echo json_encode(['error' => 'Неверный логин или пароль'], JSON_UNESCAPED_UNICODE);
-exit;
+    http_response_code(401);
+    echo json_encode(['error' => 'Неверный логин или пароль'], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
 unset($user['password_hash']);
 echo json_encode([
-'user' => [
-'id' => (int)$user['id'],
-'fullName' => $user['full_name'],
-'login' => $user['login'],
-'phone' => $user['phone'],
-'email' => $user['email'],
-'role' => $user['role']
-]
+    'user' => [
+        'id' => (int) $user['id'],
+        'fullName' => $user['full_name'],
+        'login' => $user['login'],
+        'phone' => $user['phone'],
+        'email' => $user['email'],
+        'role' => $user['role']
+    ]
 ], JSON_UNESCAPED_UNICODE);
