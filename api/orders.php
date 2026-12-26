@@ -54,4 +54,5 @@ INSERT INTO orders (user_id, product_id, quantity, delivery_date, delivery_metho
 VALUES (?, ?, ?, ?, ?, ?, "Новый")
 ');
 $insOrder->execute([$user['id'], $productId, $quantity, $deliveryDate, $deliveryMethod, $paymentMethod]);
-echo 
+echo json_encode(['id' => (int)$pdo->lastinsertid()]), JSON_UNESCAPED_UNICODE;
+}
