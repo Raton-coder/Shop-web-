@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход — MusicShop</title>
+    <title>Личный кабинет — MusicShop</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -14,35 +14,95 @@
             <a href="main.html" class="logo">MusicShop</a>
             <nav class="nav">
                 <a href="main.html" class="nav__link">Главная</a>
-                <a href="register.html" class="btn btn--primary">Регистрация</a>
+                <a href="dashboard.html" class="nav__link active">Мои заказы</a>
+                <a href="adminp.html" class="nav__link">Админ-панель</a>
+                <a href="login.html" class="btn btn--outline" id="logoutBtn">Выйти</a>
             </nav>
         </div>
     </header>
 
-    <main class="main container">
-        <section class="auth-card">
-            <h1>Вход в систему</h1>
-            <form id="loginForm" novalidate>
+    <main class="main container dashboard">
+        <section class="card">
+            <h1>Оформить новый заказ</h1>
+            <form id="orderForm" novalidate>
                 <div class="form-group">
-                    <label for="loginInput">Логин *</label>
-                    <input type="text" id="loginInput" name="login" placeholder="Введите логин" required>
-                    <span class="error-msg" id="loginInputError"></span>
+                    <label for="instrumentSelect">Инструмент *</label>
+                    <select id="instrumentSelect" required>
+                        <option value="">Выберите инструмент...</option>
+                        <option value="Электрогитара Fender Player Stratocaster">Электрогитара Fender Player
+                            Stratocaster</option>
+                        <option value="Акустическая гитара Yamaha F310">Акустическая гитара Yamaha F310</option>
+                        <option value="Цифровое пианино Roland FP-30X">Цифровое пианино Roland FP-30X</option>
+                        <option value="Студийный микрофон Audio-Technica AT2020">Студийный микрофон Audio-Technica
+                            AT2020</option>
+                        <option value="Ударная установка Tama Imperialstar">Ударная установка Tama Imperialstar</option>
+                    </select>
+                    <span class="error-msg" id="instrumentError"></span>
                 </div>
 
                 <div class="form-group">
-                    <label for="passwordInput">Пароль *</label>
-                    <input type="password" id="passwordInput" name="password" placeholder="Введите пароль" required>
-                    <span class="error-msg" id="passwordInputError"></span>
+                    <label for="quantityInput">Количество *</label>
+                    <input type="number" id="quantityInput" value="1" min="1" max="50" required>
+                    <span class="error-msg" id="quantityError"></span>
                 </div>
 
-                <div class="error-banner" id="authErrorBanner" hidden>Неверный логин или пароль</div>
+                <div class="form-group">
+                    <label for="deliveryDate">Желаемая дата получения *</label>
+                    <input type="date" id="deliveryDate" required>
+                    <span class="error-msg" id="deliveryDateError"></span>
+                </div>
 
-                <button type="submit" class="btn btn--primary btn--full">Войти</button>
+                <div class="form-group">
+                    <label for="deliveryMethod">Способ получения *</label>
+                    <select id="deliveryMethod" required>
+                        <option value="">Выберите способ получения...</option>
+                        <option value="Самовывоз из магазина">Самовывоз из магазина</option>
+                        <option value="Доставка курьером">Доставка курьером</option>
+                    </select>
+                    <span class="error-msg" id="deliveryMethodError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Способ оплаты *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Выберите способ оплаты...</option>
+                        <option value="Картой онлайн">Картой онлайн</option>
+                        <option value="При получении">При получении</option>
+                    </select>
+                    <span class="error-msg" id="paymentMethodError"></span>
+                </div>
+
+                <button type="submit" class="btn btn--primary">Оформить заказ</button>
             </form>
+        </section>
 
-            <p class="auth-switch">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+        <section class="card">
+            <h2>Мои заказы</h2>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Товар</th>
+                            <th>Кол-во</th>
+                            <th>Дата</th>
+                            <th>Получение</th>
+                            <th>Оплата</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userOrdersBody"></tbody>
+                </table>
+            </div>
         </section>
     </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MusicShop. Все права защищены.</p>
+        </div>
+    </footer>
+
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
     <script src="js/main.js"></script>
 </body>
