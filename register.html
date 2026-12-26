@@ -1,73 +1,74 @@
 <!DOCTYPE html>
-<html lang="ru">
+    <html lang="ru">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MusicShop — Музыкальный магазин</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Регистрация — MusicShop</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
 
-<body>
-    <header class="header">
-        <div class="container header__inner">
-            <a href="main.html" class="logo">MusicShop</a>
-            <nav class="nav">
-                <a href="main.html" class="nav__link active">Главная</a>
-                <a href="dashboard.html" class="nav__link">Мои заказы</a>
-                <a href="adminp.html" class="nav__link">Админ-панель</a>
-                <a href="login.html" class="btn btn--outline">Вход</a>
-                <a href="register.html" class="btn btn--primary">Регистрация</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="main">
-        <section class="hero container">
-            <div class="hero__content">
-                <h1>Инструменты для твоей музыки</h1>
-                <p>Гитары, клавишные, ударные и студийное оборудование с быстрой доставкой и самовывозом.</p>
-                <div class="hero__actions">
-                    <a href="register.html" class="btn btn--primary">Оформить заказ</a>
-                    <a href="#catalog" class="btn btn--outline">Смотреть витрину</a>
-                </div>
+    <body>
+        <header class="header">
+            <div class="container header__inner">
+                <a href="main.html" class="logo">MusicShop</a>
+                <nav class="nav">
+                    <a href="main.html" class="nav__link">Главная</a>
+                    <a href="dashboard.html" class="nav__link">Мои заказы</a>
+                    <a href="adminp.html" class="nav__link">Админ-панель</a>
+                    <a href="login.html" class="btn btn--outline">Вход</a>
+                    <a href="register.html" class="btn btn--primary">Регистрация</a>
+                </nav>
             </div>
+        </header>
 
-            <!-- Слайдер из 4 одинаковых изображений (требование Модуля 2) -->
-            <div class="slider" id="mainSlider" aria-label="Популярные категории">
-                <div class="slider__track">
-                    <div class="slider__slide active">
-                        <img src="img/slide-1.jpg" alt="Электрогитары и акустические гитары">
-                        <div class="slider__caption">Электрогитары и акустика</div>
+        <main class="main container">
+            <section class="auth-card">
+                <h1>Регистрация</h1>
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">ФИО</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович" required>
+                        <span class="error-msg" id="fullNameError"></span>
                     </div>
-                    <div class="slider__slide">
-                        <img src="img/slide-2.jpg" alt="Синтезаторы и цифровые пианино">
-                        <div class="slider__caption">Синтезаторы и клавишные</div>
+
+                    <div class="form-group">
+                        <label for="login">Логин</label>
+                        <input type="text" id="login" name="login" placeholder="ivan_music" required>
+                        <span class="error-msg" id="loginError"></span>
                     </div>
-                    <div class="slider__slide">
-                        <img src="img/slide-3.jpg" alt="Акустические и электронные ударные установки">
-                        <div class="slider__caption">Ударные установки</div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required>
+                        <span class="error-msg" id="phoneError"></span>
                     </div>
-                    <div class="slider__slide">
-                        <img src="img/slide-4.jpg" alt="Студийные микрофоны и аудиоинтерфейсы">
-                        <div class="slider__caption">Студийное оборудование</div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="ivan@example.ru" required>
+                        <span class="error-msg" id="emailError"></span>
                     </div>
-                </div>
-                <button type="button" class="slider__btn slider__btn--prev"
-                    aria-label="Предыдущий слайд">&#10094;</button>
-                <button type="button" class="slider__btn slider__btn--next"
-                    aria-label="Следующий слайд">&#10095;</button>
+
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" placeholder="Минимум 6 символов" required>
+                        <span class="error-msg" id="passwordError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">Зарегистрироваться</button>
+                </form>
+                <p class="auth-switch">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 MusicShop. Все права защищены.</p>
             </div>
-        </section>
-    </main>
+        </footer>
+        <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+        <script src="js/main.js"></script>
+    </body>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 MusicShop. Все права защищены.</p>
-        </div>
-    </footer>
-    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-    <script src="js/main.js"></script>
-</body>
-
-</html>
+    </html>
