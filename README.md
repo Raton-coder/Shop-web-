@@ -22,7 +22,7 @@
 ```mermaid
 erDiagram
 USERS ||--o{ ORDERS : "оформляет"
-PRODUCTS ||--o{ ORDERS : "входит в заказ 
+PRODUCTS ||--o{ ORDERS : "входит в заказ"
 
 
 
@@ -34,6 +34,7 @@ UI-гайд: фон #f4f6fb, карточки #ffffff, текст #111827 / #4b5
 Поместите папку проекта в C:\xampp\htdocs\ и запустите Apache и MySQL.
 Импортируйте schema.sql в http://localhost/phpmyadmin (создастся БД musicshop_db и тестовые данные). 
 
+ c;
 откройте папку через localhost/Shop-web-/main.htm 
 клиент ivan_music user123 
 админ admin123 admin
