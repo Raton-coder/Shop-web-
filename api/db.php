@@ -4,7 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 $host = '127.0.0.1';
 $db = 'musicshop_db';
 $user = 'root';
-$pass = ''; // В OpenServer/XAMPP по умолчанию пустой пароль
+$pass = ''; // в XAMPP по умолчанию пустой пароль
 $dsn = "mysql:host=$host;dbname=$db;charset=utf8mb4";
 
 try {
