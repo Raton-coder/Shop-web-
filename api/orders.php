@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $uStmt->execute([$login]);
     $user = $uStmt->fetch();
 
-    // Ищем инструмент в таблице products или добавляем, если его ещё не
+    // Ищем инструмент в таблице products или добавляем, если его ещё неn
     $pStmt = $pdo->prepare('SELECT id FROM products WHERE title = ?');
     $pStmt->execute([$instrument]);
     $product = $pStmt->fetch();
