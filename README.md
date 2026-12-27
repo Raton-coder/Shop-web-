@@ -22,12 +22,43 @@
 ```mermaid
 erDiagram
 USERS ||--o{ ORDERS : "оформляет"
-PRODUCTS ||--o{ ORDERS : "входит в заказ"
+PRODUCTS ||--o{ ORDERS : "входит в заказ" 
+USERS {
+int id PK
+varchar login UK
+varchar email UK
+enum role
+}
+
+PRODUCTS {
+int id PK
+varchar title UK
+decimal price
+}
+
+ORDERS {
+int id PK
+int user_id FK
+int product_id FK
+varchar status
+}
+```
 
 ## Сценарии и UI-гайд (Модули 2  3)
 Роли: гость (просмотр слайдера, регистрация/вход с валидацией и проверкой уникальности логина), клиент (dashboard.html — оформление и список своих заказов), администратор (adminp.html — поиск, фильтр по статусу, пагинация по 5 записей, смена статуса).
 UI-гайд: фон #f4f6fb, карточки #ffffff, текст #111827 / #4b5563, акцент #4f46e5, шрифт system-ui / Segoe UI / Roboto, контейнер max-width: 1120px, брейкпоинты 768px и 420px.
 Оптимизации и UX: адаптив 390×844 px, слайдер на 4 фото (автопрокрутка 3 с + стрелки), сжатые изображения, :focus-visible, плавные transition и toast-уведомления.
+
+## Оптимизация изображений  изображений (Модуль 2)
+
+| Файл | Разрешение (px) | До сжатия | После сжатия | Формат |
+| :--- | :--- | :--- | :--- | :--- |
+| `img/slide-1.jpg` | `452 × 332` | ~1,4 МБ | 43 КБ | JPEG |
+| `img/slide-2.jpg` | `452 × 332` | ~1,6 МБ | 26 КБ | JPEG |
+| `img/slide-3.jpg` | `452 × 332` | ~1,2 МБ | 26 КБ | JPEG |
+| `img/slide-4.jpg` | `452 × 332` | ~1,5 МБ | 14 КБ | JPEG |
+
+
 Запуск (XAMPP)
 Поместите папку проекта в C:\xampp\htdocs\ и запустите Apache и MySQL.
 Импортируйте schema.sql в http://localhost/phpmyadmin (создастся БД musicshop_db и тестовые данные). 
